@@ -247,3 +247,39 @@ Measure 3 `X-Cache: MISS` requests (first call, after 60s TTL expiration, or aft
 ## 16. Scaling Analysis (3 Load-Balanced Backend Instances)
 
 When three Node.js instances run behind a load balancer, each process maintains its own isolated `node-cache` and in-memory `EventEmitter`, causing stale or inconsistent `doctors:all` responses across instances and lost background reminders on process restarts. Concurrent booking requests routed to different instances can also bypass application-level slot checks and cause double-booking race conditions. To preserve **stateless service design**, replace `node-cache` with a shared **Redis** cache, replace in-process `EventEmitter` with a **distributed message queue** (e.g., BullMQ/RabbitMQ), and enforce slot exclusivity via **atomic database operations or MongoDB unique compound indexes**. Because no instance holds mutable local state, any instance behind the load balancer can serve requests interchangeably and scale horizontally.
+=======
+ITUE301 Practical Examination Project.
+
+## Tech Stack
+
+- **Frontend:** React.js (Vite)
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB with Mongoose
+- **Authentication:** JSON Web Tokens (JWT) & bcrypt password hashing
+
+## Project Structure
+
+```text
+MediSlot/
+├── frontend/       # React + Vite client application
+├── backend/        # Node.js + Express REST API server
+├── .gitignore      # Git ignored files and directories
+└── README.md       # Project documentation
+```
+
+## Setup (To Be Configured)
+
+### Backend
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
